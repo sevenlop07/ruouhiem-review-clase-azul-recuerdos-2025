@@ -93,6 +93,11 @@
       align-items: center;
       gap: 14px;
       text-decoration: none;
+      color: #F6EFE6;
+    }
+
+    .brand-lockup:hover {
+      color: var(--champagne);
     }
 
     .brand-lockup img {
@@ -125,13 +130,15 @@
     .btn-ghost {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 14px;
+      min-height: 44px;
+      padding: 9px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(233, 191, 113, 0.45);
+      border: 1px solid rgba(233, 191, 113, 0.55);
       background: transparent;
       color: #F6EFE6;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -147,13 +154,15 @@
     .btn-gold {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 15px;
+      min-height: 44px;
+      padding: 9px 17px;
       border-radius: 999px;
       border: 1px solid var(--champagne);
       background: var(--champagne);
       color: var(--obsidian);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -439,7 +448,7 @@
       border-bottom: 1px solid var(--border-warm);
     }
 
-    .scorecard-head h4 {
+    .scorecard-head .sc-title {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
@@ -704,11 +713,24 @@
       border-top: 4px solid var(--burgundy);
     }
 
-    .pc-card h4 {
+    .pc-card .pc-title {
       margin: 0 0 12px;
       font-size: 15px;
       font-weight: 800;
       color: var(--mahogany);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
     .pc-card ul {
@@ -893,6 +915,17 @@
 
     /* Responsive */
     @media (max-width: 860px) {
+      .hero {
+        padding: 24px 16px 34px;
+      }
+      .hero-deck {
+        font-size: 14.5px;
+        margin-bottom: 16px;
+      }
+      .hero-verdict-row {
+        padding: 12px 14px;
+        margin-bottom: 16px;
+      }
       .hero-inner {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -963,6 +996,11 @@
           </div>
         </div>
 
+        <div class="hero-actions" style="margin: 0 0 20px;">
+          <a href="#huong-vi-ba-tang" class="btn-gold">Đọc thẩm định 3 tầng hương vị</a>
+          <a href="#so-sanh-ngu-khuc" class="btn-ghost">So sánh cùng 4 chương &amp; Ultra</a>
+        </div>
+
         <div class="specs-grid">
           <div class="spec-chip"><span class="k">Nhà chưng cất</span><span class="v">NOM 1595 · Jalisco</span></div>
           <div class="spec-chip"><span class="k">Phân hạng ủ</span><span class="v">Añejo 12–38 tháng</span></div>
@@ -1006,7 +1044,7 @@
       <!-- 5-Axis Scorecard -->
       <section class="scorecard-panel" aria-label="Bảng điểm chi tiết 5 trục">
         <div class="scorecard-head">
-          <h4>Bảng điểm thẩm định 5 trục chuyên sâu</h4>
+          <div class="sc-title">Bảng điểm thẩm định 5 trục chuyên sâu</div>
           <span class="total-tag">Tổng đánh giá: 91 / 100</span>
         </div>
 
@@ -1220,7 +1258,7 @@
 
       <div class="pros-cons-grid">
         <div class="pc-card pros">
-          <h4>Ba điểm sáng thực sự thuyết phục</h4>
+          <div class="pc-title">Ba điểm sáng thực sự thuyết phục</div>
           <ul>
             <li><strong>Xử lý khói lò hố cực kỳ tiết chế:</strong> Lớp khói đủ rõ để tạo bản sắc riêng và kìm vị ngọt, nhưng không làm mất đi sự thanh lịch vốn có của Tequila cao nguyên Jalisco.</li>
             <li><strong>Dải phối trộn 12–38 tháng thông minh:</strong> Giữ được sự cân bằng đáng nể giữa độ tươi của cây thùa và độ trầm mượt của gỗ sồi lâu năm.</li>
@@ -1229,7 +1267,7 @@
         </div>
 
         <div class="pc-card cons">
-          <h4>Ba điều thẳng thắn còn tiếc</h4>
+          <div class="pc-title">Ba điều thẳng thắn còn tiếc</div>
           <ul>
             <li><strong>Nồng độ 40% ABV hơi hiền với người chơi kỳ cựu:</strong> Nếu Viridiana Tinoco đóng chai ở mức 43–45% ABV, độ dày giữa vòm miệng và sức bật của lớp khói lò hố chắc chắn sẽ còn ấn tượng hơn nữa.</li>
             <li><strong>Tỷ suất giá trên chất lỏng rất cao để khui uống thuần túy:</strong> Giá niêm yết gốc khoảng 1.900 USD nhưng về Việt Nam quanh 96 triệu đồng (suất phân bổ hạn chế, phí thứ cấp, vận chuyển hàng không chống sốc bình gốm 1L) khiến chai nghiêng nặng về giá trị nghệ thuật sưu tầm.</li>

@@ -8,23 +8,26 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --burgundy: #901720;
-      --burgundy-deep: #6E1017;
+      --burgundy: #8E1922;
+      --burgundy-deep: #681017;
       --mahogany: #1D120F;
-      --obsidian: #130807;
-      --champagne: #E9BF71;
-      --gold: #C5A059;
-      --gold-border: #B89F5D;
-      --rose-tint: #FCE4E3;
-      --ivory: #FEFCF7;
-      --parchment: #F2EBE0;
+      --obsidian: #120908;
+      --obsidian-soft: #1E110F;
+      --champagne: #E8C076;
+      --gold: #C29A52;
+      --gold-muted: #9E7B3B;
+      --paper: #FAF7F2;
+      --linen: #F3EDE3;
       --white: #FFFFFF;
-      --border-warm: #E5DDD1;
-      --text-primary: #2C221E;
-      --text-muted: #574A44;
+      --rule: #E3D9C9;
+      --rule-strong: #CFC1AA;
+      --ink: #271E1A;
+      --ink-muted: #62544D;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -39,10 +42,10 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--ivory);
-      color: var(--text-primary);
-      line-height: 1.82;
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.84;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -58,7 +61,7 @@
       color: var(--burgundy);
       text-decoration: underline;
       text-underline-offset: 3px;
-      text-decoration-color: rgba(144, 23, 32, 0.35);
+      text-decoration-color: rgba(142, 25, 34, 0.34);
       transition: color 0.18s ease, text-decoration-color 0.18s ease;
     }
 
@@ -67,15 +70,15 @@
       text-decoration-color: var(--burgundy-deep);
     }
 
-    /* Top Magazine Bar */
+    /* Top Editorial Bar (Matches Live ruouhiem.com Warm Ivory Header) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(19, 8, 7, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(233, 191, 113, 0.28);
-      padding: 12px 20px;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 10px 20px;
     }
 
     .topbar-inner {
@@ -84,20 +87,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand-lockup {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 14px;
       text-decoration: none;
-      color: #F6EFE6;
+      color: var(--mahogany);
     }
 
     .brand-lockup:hover {
-      color: var(--champagne);
+      color: var(--burgundy);
     }
 
     .brand-lockup img {
@@ -108,15 +111,14 @@
     .vertical-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(233, 191, 113, 0.45);
-      background: rgba(233, 191, 113, 0.1);
-      color: var(--champagne);
+      padding: 5px 12px;
+      border-radius: 2px;
+      border-left: 2.5px solid var(--burgundy);
+      background: var(--linen);
+      color: var(--burgundy);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 800;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
     }
 
@@ -127,15 +129,38 @@
       flex-wrap: wrap;
     }
 
+    .topbar .btn-ghost {
+      border-color: var(--rule-strong);
+      color: var(--mahogany);
+      background: var(--white);
+    }
+
+    .topbar .btn-ghost:hover {
+      background: var(--linen);
+      border-color: var(--mahogany);
+      color: var(--burgundy);
+    }
+
+    .topbar .btn-gold {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--champagne);
+    }
+
+    .topbar .btn-gold:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       min-height: 44px;
       padding: 9px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(233, 191, 113, 0.55);
+      border: 1px solid rgba(232, 192, 118, 0.45);
       background: transparent;
       color: #F6EFE6;
       font-size: 13px;
@@ -143,11 +168,12 @@
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(233, 191, 113, 0.16);
+      background: rgba(232, 192, 118, 0.14);
+      border-color: var(--champagne);
       color: var(--champagne);
     }
 
@@ -155,9 +181,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       min-height: 44px;
-      padding: 9px 17px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--champagne);
       background: var(--champagne);
@@ -167,7 +192,7 @@
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      transition: filter 0.18s ease;
+      transition: filter 0.18s ease, transform 0.15s ease;
     }
 
     .btn-gold:hover {
@@ -175,20 +200,20 @@
       color: var(--obsidian);
     }
 
-    /* Editorial Hero */
+    /* Editorial Magazine Hero */
     .hero {
-      background: linear-gradient(155deg, #130807 0%, #24120F 58%, #3B1217 100%);
+      background: radial-gradient(circle at 80% 25%, #301417 0%, #170B0A 52%, #100706 100%);
       color: #F6EFE6;
-      border-bottom: 3px solid var(--gold);
-      padding: 46px 20px 54px;
+      border-bottom: 1px solid rgba(232, 192, 118, 0.32);
+      padding: 44px 20px 52px;
     }
 
     .hero-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.84fr);
+      gap: 44px;
       align-items: center;
     }
 
@@ -197,8 +222,9 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 12px;
-      color: rgba(246, 239, 230, 0.72);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: rgba(246, 239, 230, 0.65);
       margin-bottom: 16px;
     }
 
@@ -209,27 +235,36 @@
     .hero-kicker {
       display: inline-block;
       color: var(--champagne);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
 
     .hero h1 {
       margin: 0 0 18px;
-      font-size: clamp(27px, 3.6vw, 41px);
-      line-height: 1.24;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: clamp(29px, 3.8vw, 44px);
+      line-height: 1.2;
+      font-weight: 600;
       color: #FFFFFF;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
     }
 
     .hero-deck {
-      margin: 0 0 24px;
-      font-size: 16px;
-      line-height: 1.75;
-      color: rgba(246, 239, 230, 0.88);
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: rgba(246, 239, 230, 0.84);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 22px;
     }
 
     .hero-verdict-row {
@@ -238,37 +273,38 @@
       gap: 18px;
       flex-wrap: wrap;
       padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(233, 191, 113, 0.35);
-      margin-bottom: 22px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(232, 192, 118, 0.26);
+      margin-bottom: 20px;
     }
 
-    .score-ring {
-      width: 74px;
-      height: 74px;
+    .score-seal {
+      width: 68px;
+      height: 68px;
       flex-shrink: 0;
       border-radius: 50%;
-      border: 2.5px solid var(--champagne);
-      background: radial-gradient(circle at center, rgba(144, 23, 32, 0.7), rgba(19, 8, 7, 0.95));
+      border: 1.5px solid var(--champagne);
+      box-shadow: inset 0 0 0 4px rgba(18, 9, 8, 0.9), inset 0 0 0 5px rgba(232, 192, 118, 0.25);
+      background: linear-gradient(160deg, #2C1013 0%, #120807 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
     }
 
-    .score-ring strong {
+    .score-seal strong {
+      font-family: var(--font-serif);
       font-size: 25px;
       line-height: 1;
       color: var(--champagne);
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    .score-ring span {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.78);
-      letter-spacing: 0.05em;
+    .score-seal span {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.08em;
       margin-top: 2px;
     }
 
@@ -278,9 +314,9 @@
     }
 
     .verdict-copy .label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--champagne);
       margin-bottom: 4px;
@@ -288,86 +324,87 @@
 
     .verdict-copy p {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.6;
-      color: #F6EFE6;
+      font-size: 13.8px;
+      line-height: 1.62;
+      color: rgba(246, 239, 230, 0.9);
     }
 
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 1px;
+      background: rgba(232, 192, 118, 0.16);
+      border: 1px solid rgba(232, 192, 118, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
     }
 
     .spec-chip {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(229, 221, 209, 0.14);
+      padding: 11px 13px;
+      background: rgba(18, 9, 8, 0.92);
     }
 
     .spec-chip .k {
       display: block;
-      font-size: 11px;
-      color: rgba(233, 191, 113, 0.85);
+      font-size: 10px;
+      color: rgba(232, 192, 118, 0.8);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 2px;
+      letter-spacing: 0.09em;
+      margin-bottom: 3px;
     }
 
     .spec-chip .v {
       display: block;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: #FFFFFF;
     }
 
     .hero-visual {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(233, 191, 113, 0.3);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(232, 192, 118, 0.28);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.5);
     }
 
     .hero-visual img {
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 6px;
     }
 
     .hero-visual-cap {
       margin-top: 10px;
-      font-size: 12.5px;
-      color: rgba(246, 239, 230, 0.78);
+      font-size: 12px;
+      color: rgba(246, 239, 230, 0.72);
       text-align: center;
       line-height: 1.5;
     }
 
-    /* Main Reading Shell */
+    /* Main Reading Column */
     .article-shell {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 42px 20px 72px;
     }
 
     /* Quick TOC */
     .toc-box {
-      background: var(--parchment);
-      border: 1px solid var(--border-warm);
-      border-left: 4px solid var(--burgundy);
-      border-radius: 12px;
+      background: var(--linen);
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
       padding: 20px 24px;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
 
     .toc-title {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mahogany);
+      letter-spacing: 0.14em;
+      color: var(--gold-muted);
       margin: 0 0 12px;
     }
 
@@ -376,14 +413,14 @@
       padding-left: 20px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 24px;
+      gap: 7px 28px;
       font-size: 14px;
       line-height: 1.55;
     }
 
     .toc-list a {
       text-decoration: none;
-      color: var(--text-primary);
+      color: var(--ink);
       font-weight: 500;
     }
 
@@ -394,138 +431,587 @@
     /* Editorial Prose */
     .prose p {
       margin: 0 0 18px;
-      color: var(--text-primary);
+      color: var(--ink);
+    }
+
+    .section-kicker {
+      display: block;
+      margin-top: 48px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
     }
 
     .prose h2 {
-      margin: 44px 0 18px;
-      padding-bottom: 10px;
-      font-size: clamp(21px, 2.5vw, 26px);
-      line-height: 1.32;
-      font-weight: 800;
-      color: var(--burgundy);
-      border-bottom: 2px solid var(--gold);
+      margin: 0 0 20px;
+      padding-bottom: 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(23px, 2.7vw, 30px);
+      line-height: 1.28;
+      font-weight: 600;
+      color: var(--mahogany);
+      border-bottom: 1px solid var(--rule-strong);
     }
 
     .prose h3 {
-      margin: 28px 0 12px;
-      padding-left: 12px;
-      border-left: 3.5px solid var(--burgundy);
-      font-size: 18px;
-      line-height: 1.4;
-      font-weight: 700;
-      color: var(--mahogany);
+      margin: 30px 0 12px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.36;
+      font-weight: 600;
+      color: var(--burgundy);
     }
 
     .prose ul {
       margin: 0 0 22px;
-      padding-left: 22px;
+      padding-left: 20px;
     }
 
     .prose li {
       margin-bottom: 11px;
     }
 
-    /* 5-Axis Scorecard Component */
-    .scorecard-panel {
+    /* ============================================================
+       REDESIGN 1 — LUXURY SOMMELIER EVALUATION DOSSIER (ZERO PROGRESS BARS)
+       ============================================================ */
+    .dossier-wrap {
+      margin: 34px 0 42px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      overflow: hidden;
       background: var(--white);
-      border: 1px solid var(--border-warm);
-      border-top: 4px solid var(--burgundy);
-      border-radius: 14px;
-      padding: 24px 26px;
-      margin: 28px 0 36px;
-      box-shadow: 0 8px 24px rgba(29, 18, 15, 0.05);
+      box-shadow: 0 18px 42px rgba(29, 18, 15, 0.06);
     }
 
-    .scorecard-head {
+    .dossier-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 24px;
+      background: var(--linen);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dossier-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dossier-brand .eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+    }
+
+    .dossier-brand .title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--mahogany);
+      line-height: 1.25;
+    }
+
+    .lens-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lens-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--white);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lens-btn:hover {
+      border-color: var(--mahogany);
+      color: var(--mahogany);
+    }
+
+    .lens-btn.is-active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--champagne);
+    }
+
+    .dossier-body {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+
+    .dossier-medallion {
+      background: linear-gradient(170deg, #170C0B 0%, #241012 100%);
+      color: #F6EFE6;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-right: 1px solid rgba(232, 192, 118, 0.25);
+    }
+
+    .dial-box {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin-bottom: 16px;
+    }
+
+    .dial-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-center .big-score {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--champagne);
+      letter-spacing: -0.02em;
+    }
+
+    .dial-center .denom {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(246, 239, 230, 0.65);
+      margin-top: 4px;
+    }
+
+    .medallion-grade {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      padding: 6px 12px;
+      border: 1px solid rgba(232, 192, 118, 0.38);
+      border-radius: 3px;
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    .prose .medallion-summary,
+    .medallion-summary {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(246, 239, 230, 0.9) !important;
+    }
+
+    .signature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .signature-tags span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #F6EFE6;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(232, 192, 118, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Editorial 5-Row Ledger */
+    .dossier-ledger {
+      padding: 8px 26px 14px;
+      background: var(--white);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-idx {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-muted);
+    }
+
+    .ledger-info .l-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--mahogany);
+      margin-bottom: 3px;
+    }
+
+    .ledger-info .l-note {
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink-muted);
+    }
+
+    .ledger-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      min-width: 116px;
+    }
+
+    .ledger-score {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--mahogany);
+    }
+
+    .ledger-score span {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Precision 10-tick calibration scale (architectural, NOT progress bar) */
+    .pips {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pip {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pip.on {
+      background: var(--gold);
+      border-color: var(--gold-muted);
+    }
+
+    .pip.on.peak {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    /* ============================================================
+       REDESIGN 2 — INTERACTIVE SVG TASTING COMPASS & RADAR STUDIO
+       ============================================================ */
+    .tasting-studio {
+      margin: 28px 0 34px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #130908 0%, #1F100E 65%, #2A1114 100%);
+      border: 1px solid rgba(232, 192, 118, 0.34);
+      color: #F6EFE6;
+      box-shadow: 0 22px 48px rgba(18, 9, 8, 0.24);
+    }
+
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid rgba(232, 192, 118, 0.16);
+    }
+
+    .studio-heading .eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 3px;
+    }
+
+    .studio-heading .st-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .overlay-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .overlay-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 192, 118, 0.32);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(246, 239, 230, 0.86);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .overlay-btn:hover {
+      border-color: var(--champagne);
+      color: #FFFFFF;
+    }
+
+    .overlay-btn.is-active {
+      background: rgba(232, 192, 118, 0.18);
+      border-color: var(--champagne);
+      color: var(--champagne);
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .studio-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      padding: 24px;
+      align-items: center;
+    }
+
+    .radar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .radar-stage svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .radar-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: rgba(246, 239, 230, 0.62);
+      text-align: center;
+    }
+
+    .inspector-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(232, 192, 118, 0.24);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+
+    .inspector-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .axis-chip {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(232, 192, 118, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(246, 239, 230, 0.8);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .axis-chip:hover {
+      border-color: var(--champagne);
+      color: #FFFFFF;
+    }
+
+    .axis-chip.is-active {
+      background: var(--champagne);
+      border-color: var(--champagne);
+      color: var(--obsidian);
+      font-weight: 800;
+    }
+
+    .insp-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(232, 192, 118, 0.16);
+    }
+
+    .insp-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .insp-score {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .insp-score span {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: rgba(246, 239, 230, 0.65);
+    }
+
+    .insp-compare-line {
+      display: flex;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-warm);
+      font-size: 12px;
+      color: rgba(246, 239, 230, 0.78);
+      margin-bottom: 12px;
     }
 
-    .scorecard-head .sc-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--mahogany);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .insp-compare-line strong {
+      color: var(--champagne);
     }
 
-    .scorecard-head .total-tag {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--burgundy);
-      background: var(--rose-tint);
-      padding: 4px 12px;
-      border-radius: 999px;
+    .insp-block {
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: rgba(246, 239, 230, 0.88);
     }
 
-    .axis-item {
-      margin-bottom: 15px;
-    }
-
-    .axis-item:last-child {
+    .insp-block:last-child {
       margin-bottom: 0;
     }
 
-    .axis-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 14.5px;
-      margin-bottom: 5px;
-    }
-
-    .axis-row strong {
-      color: var(--mahogany);
-    }
-
-    .axis-row span.num {
+    .insp-block .tag {
+      display: inline-block;
+      font-size: 10.5px;
       font-weight: 800;
-      color: var(--burgundy);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-right: 6px;
     }
 
-    .bar-track {
-      width: 100%;
-      height: 8px;
-      background: var(--parchment);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 5px;
+    /* 4-Stage Glass Time Evolution Bar */
+    .timeline-strip {
+      border-top: 1px solid rgba(232, 192, 118, 0.18);
+      padding: 18px 24px 22px;
+      background: rgba(0, 0, 0, 0.22);
     }
 
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--burgundy) 0%, var(--gold) 100%);
+    .timeline-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 12px;
     }
 
-    .axis-note {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .t-step {
+      padding: 12px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 192, 118, 0.18);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .t-step .t-time {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 4px;
+    }
+
+    .t-step .t-head {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .t-step p {
+      margin: 0;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: rgba(246, 239, 230, 0.76);
     }
 
     /* Photographic Figures */
     .photo-duo {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin: 24px 0 28px;
+      gap: 18px;
+      margin: 26px 0 30px;
     }
 
     .photo-card {
       margin: 0;
       background: var(--white);
-      border: 1px solid var(--border-warm);
-      border-radius: 14px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
       overflow: hidden;
     }
 
@@ -541,103 +1027,64 @@
     }
 
     .photo-card.tall-feature {
-      max-width: 560px;
-      margin: 24px auto 28px;
+      max-width: 540px;
+      margin: 26px auto 30px;
     }
 
     .photo-card figcaption {
-      padding: 12px 16px;
+      padding: 13px 16px;
       font-size: 13px;
       line-height: 1.55;
-      color: var(--text-muted);
-      background: var(--ivory);
-      border-top: 1px solid var(--border-warm);
+      color: var(--ink-muted);
+      background: var(--linen);
+      border-top: 1px solid var(--rule);
     }
 
-    /* Sensory Intensity & Evolution Panel */
-    .sensory-box {
-      background: var(--white);
-      border: 1px solid var(--border-warm);
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin: 24px 0 28px;
-    }
-
-    .sensory-title {
-      margin: 0 0 16px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--mahogany);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .sensory-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 24px;
-    }
-
-    .flavor-row .top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13.5px;
-      margin-bottom: 4px;
-    }
-
-    .flavor-row .top strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .flavor-row .top span {
-      color: var(--burgundy);
-      font-weight: 700;
-    }
-
-    /* Serving Bento */
+    /* Serving Ritual Grid */
     .ritual-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin: 22px 0 28px;
+      margin: 24px 0 30px;
     }
 
     .ritual-card {
-      background: var(--parchment);
-      border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 16px 18px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 18px 20px;
     }
 
     .ritual-card .rk {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 4px;
+      color: var(--gold-muted);
+      margin-bottom: 5px;
     }
 
     .ritual-card .rv {
-      font-size: 15px;
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
       color: var(--mahogany);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .ritual-card p {
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--text-muted);
+      line-height: 1.62;
+      color: var(--ink-muted);
     }
 
     /* Comparison Table */
     .table-hint {
       display: none;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--burgundy);
       text-align: center;
       margin-bottom: 6px;
@@ -646,9 +1093,9 @@
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border-warm);
-      margin: 20px 0 26px;
+      border-radius: 8px;
+      border: 1px solid var(--rule-strong);
+      margin: 20px 0 28px;
       background: var(--white);
     }
 
@@ -657,32 +1104,34 @@
       min-width: 680px;
       border-collapse: collapse;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.56;
     }
 
     table.compare-table thead th {
-      background: linear-gradient(135deg, var(--obsidian) 0%, #3A1216 100%);
-      color: #FFFFFF;
+      background: var(--obsidian);
+      color: var(--champagne);
       font-weight: 700;
       text-align: left;
-      padding: 13px 14px;
-      border-bottom: 2.5px solid var(--champagne);
-      font-size: 13px;
+      padding: 14px 15px;
+      border-bottom: 2px solid var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     table.compare-table tbody td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-warm);
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--rule);
       vertical-align: top;
-      color: var(--text-primary);
+      color: var(--ink);
     }
 
     table.compare-table tbody tr:nth-child(even) {
-      background: var(--ivory);
+      background: var(--paper);
     }
 
     table.compare-table tbody tr.is-featured {
-      background: var(--rose-tint);
+      background: #F6E9E4;
     }
 
     table.compare-table tbody tr.is-featured td {
@@ -690,57 +1139,60 @@
       color: var(--mahogany);
     }
 
-    /* Pros & Cons Dual Panel */
+    /* Editorial Pros & Cons */
     .pros-cons-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin: 22px 0 28px;
+      gap: 18px;
+      margin: 24px 0 30px;
     }
 
     .pc-card {
-      border-radius: 14px;
-      padding: 20px 22px;
-      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      padding: 22px 24px;
+      border: 1px solid var(--rule-strong);
       background: var(--white);
     }
 
-    .pc-card.pros {
-      border-top: 4px solid #2A6B46;
+    .pc-card.cons {
+      background: var(--linen);
     }
 
-    .pc-card.cons {
-      border-top: 4px solid var(--burgundy);
+    .pc-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pc-card.pros .pc-kicker {
+      color: #215A3B;
+    }
+
+    .pc-card.cons .pc-kicker {
+      color: var(--burgundy);
     }
 
     .pc-card .pc-title {
-      margin: 0 0 12px;
-      font-size: 15px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 18px;
+      font-weight: 600;
       color: var(--mahogany);
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto !important; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
     .pc-card ul {
       margin: 0;
       padding-left: 18px;
-      font-size: 14.5px;
+      font-size: 14px;
+      line-height: 1.68;
     }
 
     .pc-card li {
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
 
     .pc-card li:last-child {
@@ -749,31 +1201,30 @@
 
     /* Dark Vault CTA */
     .vault-cta {
-      background: linear-gradient(145deg, var(--obsidian) 0%, #2B1012 100%);
-      border: 1.5px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 30px 26px;
+      background: radial-gradient(circle at 20% 20%, #2C1013 0%, #140A09 75%);
+      border: 1px solid rgba(232, 192, 118, 0.45);
+      border-radius: 10px;
+      padding: 34px 28px;
       text-align: center;
-      margin: 36px 0 28px;
-      box-shadow: 0 16px 38px rgba(19, 8, 7, 0.22);
+      margin: 40px 0 28px;
+      box-shadow: 0 18px 40px rgba(18, 9, 8, 0.22);
     }
 
-    .vault-cta h3 {
-      margin: 0 0 10px;
-      padding: 0;
-      border: none;
+    .vault-cta .cta-heading {
+      font-family: var(--font-serif);
+      margin: 0 0 12px;
       color: var(--champagne);
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.35;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
     .vault-cta p {
-      margin: 0 auto 22px;
-      max-width: 660px;
+      margin: 0 auto 24px;
+      max-width: 650px;
       font-size: 14.5px;
-      line-height: 1.7;
-      color: #F2EAE1;
+      line-height: 1.72;
+      color: rgba(246, 239, 230, 0.88);
     }
 
     .vault-cta strong {
@@ -792,7 +1243,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 24px;
+      min-height: 46px;
+      padding: 11px 26px;
       border-radius: 999px;
       background: var(--champagne);
       color: var(--obsidian);
@@ -810,10 +1262,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 26px;
+      min-height: 46px;
+      padding: 11px 28px;
       border-radius: 999px;
       background: #FFFFFF;
-      border: 1.5px solid var(--gold-border);
+      border: 1px solid var(--gold);
       color: var(--burgundy);
       font-weight: 800;
       font-size: 14.5px;
@@ -821,7 +1274,7 @@
     }
 
     .cta-zalo:hover {
-      background: var(--ivory);
+      background: var(--paper);
       color: var(--burgundy-deep);
     }
 
@@ -831,40 +1284,35 @@
       align-items: center;
       gap: 18px;
       background: var(--white);
-      border: 1px solid var(--border-warm);
-      border-radius: 14px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
       padding: 20px 22px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .author-avatar {
-      width: 72px;
-      height: 72px;
+      width: 96px;
+      height: 64px;
       flex-shrink: 0;
-      border-radius: 14px;
-      background: var(--obsidian);
-      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      background: var(--linen);
+      border: 1px solid var(--rule-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 10px;
     }
 
-    .author-avatar img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-
     .author-meta .name {
-      font-size: 15.5px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
       color: var(--mahogany);
       margin-bottom: 2px;
     }
 
     .author-meta .role {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--burgundy);
       margin-bottom: 6px;
@@ -874,17 +1322,16 @@
       margin: 0;
       font-size: 13.5px;
       line-height: 1.6;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
-    /* Compliance Box */
     .legal-box {
-      background: var(--parchment);
-      border: 1px solid var(--border-warm);
-      border-radius: 10px;
+      background: var(--linen);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
       padding: 14px 18px;
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 12.8px;
+      color: var(--ink-muted);
       text-align: center;
       line-height: 1.6;
     }
@@ -897,10 +1344,10 @@
       color: var(--champagne);
       border: 1px solid var(--gold);
       padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -913,8 +1360,16 @@
       transform: translateY(0);
     }
 
-    /* Responsive */
-    @media (max-width: 860px) {
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    @media (max-width: 880px) {
+      .topbar {
+        position: static;
+        padding: 10px 14px;
+      }
       .hero {
         padding: 24px 16px 34px;
       }
@@ -923,23 +1378,28 @@
         margin-bottom: 16px;
       }
       .hero-verdict-row {
-        padding: 12px 14px;
+        padding: 13px 15px;
         margin-bottom: 16px;
       }
-      .hero-inner {
+      .hero-inner,
+      .dossier-body,
+      .studio-main,
+      .toc-list,
+      .photo-duo,
+      .ritual-grid,
+      .pros-cons-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+      }
+      .dossier-medallion {
+        border-right: none;
+        border-bottom: 1px solid rgba(232, 192, 118, 0.22);
+      }
+      .timeline-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .hero-visual {
         max-width: 380px;
         margin: 0 auto;
-      }
-      .toc-list,
-      .photo-duo,
-      .sensory-grid,
-      .ritual-grid,
-      .pros-cons-grid {
-        grid-template-columns: 1fr;
       }
       .specs-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -952,11 +1412,27 @@
         align-items: flex-start;
       }
     }
+
+    @media (max-width: 520px) {
+      .timeline-steps {
+        grid-template-columns: 1fr;
+      }
+      .ledger-row {
+        grid-template-columns: 26px minmax(0, 1fr);
+      }
+      .ledger-metric {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 6px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Magazine Header -->
+  <!-- Top Editorial Masthead -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand-lockup" href="https://ruouhiem.com/" target="_blank" rel="noopener">
@@ -981,24 +1457,24 @@
           <span class="sep">/</span>
           <span>Tequila thủ công Mexico</span>
         </div>
-        <span class="hero-kicker">Bản ghi thẩm định chuyên sâu · Chương 5/5 Nuestros Recuerdos</span>
+        <span class="hero-kicker">Hồ sơ thẩm định chuyên sâu · Chương 5/5 Nuestros Recuerdos</span>
         <h1>Đánh giá Clase Azul Día de Muertos 2025 Recuerdos</h1>
         <p class="hero-deck">Giải phẫu chất rượu Añejo phối trộn 12–38 tháng kết hợp kỹ thuật nướng thùa lò hố đá hiếm gặp tại NOM 1595, nghi thức mở hộp mề đay relicario vàng 24K gắn đá obsidian và ranh giới lựa chọn thẳng thắn ở mốc 96 triệu đồng.</p>
 
+        <div class="hero-actions">
+          <a href="#huong-vi-ba-tang" class="btn-gold">Khám phá bản đồ hương vị</a>
+          <a href="#so-sanh-ngu-khuc" class="btn-ghost">So sánh cùng 4 chương &amp; Ultra</a>
+        </div>
+
         <div class="hero-verdict-row">
-          <div class="score-ring" aria-label="Điểm đánh giá 91 trên 100">
+          <div class="score-seal" aria-label="Điểm đánh giá 91 trên 100">
             <strong>91</strong>
             <span>/ 100</span>
           </div>
           <div class="verdict-copy">
-            <div class="label">Nhận định từ Hội đồng Thẩm định TRSH</div>
+            <div class="label">Kết luận nhanh từ Hội đồng Thẩm định TRSH</div>
             <p>Phiên bản xử lý khói gỗ tinh tế và cân bằng nhất trong cả 5 chương Día de Muertos 2021–2025; giàu chiều sâu thủ công, êm mượt ở 40% ABV dù tỷ suất giá nghiêng nặng về giá trị sưu tầm nghệ thuật.</p>
           </div>
-        </div>
-
-        <div class="hero-actions" style="margin: 0 0 20px;">
-          <a href="#huong-vi-ba-tang" class="btn-gold">Đọc thẩm định 3 tầng hương vị</a>
-          <a href="#so-sanh-ngu-khuc" class="btn-ghost">So sánh cùng 4 chương &amp; Ultra</a>
         </div>
 
         <div class="specs-grid">
@@ -1021,9 +1497,8 @@
   <!-- Main Connoisseur Article -->
   <main class="article-shell">
 
-    <!-- Quick TOC -->
     <nav class="toc-box" aria-label="Mục lục bài đánh giá">
-      <div class="toc-title">Nội dung thẩm định trong bài</div>
+      <div class="toc-title">Mục lục thẩm định</div>
       <ol class="toc-list">
         <li><a href="#cong-thuc-tao-vi">Giải mã công thức tạo vị phía sau lớp rượu</a></li>
         <li><a href="#nghi-thuc-thi-giac">Cảm giác cầm bình và nghi thức thị giác</a></li>
@@ -1041,44 +1516,49 @@
 
       <p>Sau khi đối chiếu kỹ hồ sơ chưng cất từ nhà máy NOM 1595 và phân tích từng lớp hương vị cùng các phiên bản cùng dòng, câu trả lời thẳng thắn từ đội ngũ thẩm định TRSH đạt mốc <strong>91/100 điểm</strong>. Đây là chai Tequila có cách xử lý khói tinh tế và cân bằng nhất trong toàn bộ ngũ khúc Día de Muertos 2021–2025, dù nồng độ 40% ABV vẫn để lại một chút tiếc nuối nhẹ cho những khẩu vị quen lực đẩy mạnh của dòng High-Proof.</p>
 
-      <!-- 5-Axis Scorecard -->
-      <section class="scorecard-panel" aria-label="Bảng điểm chi tiết 5 trục">
-        <div class="scorecard-head">
-          <div class="sc-title">Bảng điểm thẩm định 5 trục chuyên sâu</div>
-          <span class="total-tag">Tổng đánh giá: 91 / 100</span>
+      <!-- ============================================================
+           REDESIGN 1 — LUXURY SOMMELIER EVALUATION DOSSIER
+           ============================================================ -->
+      <section class="dossier-wrap" id="bang-diem-tham-dinh" aria-label="Hồ sơ chấm điểm thẩm định 5 trục">
+        <div class="dossier-topbar">
+          <div class="dossier-brand">
+            <span class="eyebrow">Hồ sơ thẩm định TRSH · Chọn lăng kính đánh giá</span>
+            <div class="title">Cân đo giá trị thực trên năm trục chuyên môn</div>
+          </div>
+          <div class="lens-tabs" role="tablist" aria-label="Chuyển đổi góc nhìn chấm điểm">
+            <button type="button" class="lens-btn is-active" data-lens="overall" role="tab" aria-selected="true">Tổng hợp TRSH</button>
+            <button type="button" class="lens-btn" data-lens="drinker" role="tab" aria-selected="false">Góc nhìn Khui uống</button>
+            <button type="button" class="lens-btn" data-lens="collector" role="tab" aria-selected="false">Góc nhìn Sưu tầm</button>
+          </div>
         </div>
 
-        <div class="axis-item">
-          <div class="axis-row"><strong>1. Khứu giác (Nose)</strong><span class="num">9.2 / 10</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
-          <div class="axis-note">Thùa nướng và vỏ cam kẹo mở mượt; làn khói lò hố đá tách lớp thanh lịch sau 10–15 phút để rượu thở.</div>
-        </div>
+        <div class="dossier-body">
+          <div class="dossier-medallion">
+            <div class="dial-box">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="72" fill="none" stroke="rgba(232,192,118,0.16)" stroke-width="1" stroke-dasharray="2 5" />
+                <circle cx="80" cy="80" r="62" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" />
+                <circle id="dialArc" cx="80" cy="80" r="62" fill="none" stroke="#E8C076" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="35.06" transform="rotate(-90 80 80)" style="transition: stroke-dashoffset 0.45s ease;" />
+              </svg>
+              <div class="dial-center">
+                <span class="big-score" id="dossierScore">91</span>
+                <span class="denom">TRÊN 100</span>
+              </div>
+            </div>
+            <div class="medallion-grade" id="dossierGrade">HẠNG A+ · CÂN BẰNG SÂU</div>
+            <p class="medallion-summary" id="dossierSummary">Tổng điểm phản ánh cân đối giữa cảm quan chất rượu Añejo nướng lò hố và giá trị thủ công của chương khép lại ngũ khúc 2021–2025.</p>
+            <div class="signature-tags">
+              <span>Khói lò hố</span>
+              <span>Mứt cam</span>
+              <span>Êm mượt 40%</span>
+            </div>
+          </div>
 
-        <div class="axis-item">
-          <div class="axis-row"><strong>2. Vị giác và độ sánh (Palate &amp; Texture)</strong><span class="num">9.0 / 10</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
-          <div class="axis-note">Cấu trúc dày mượt như nhung, tầng cacao và nhục đậu khấu tiết chế tốt độ ngọt bơ cứng trên giữa vòm miệng.</div>
-        </div>
-
-        <div class="axis-item">
-          <div class="axis-row"><strong>3. Hậu vị và độ cân bằng (Finish &amp; Balance)</strong><span class="num">9.1 / 10</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 91%;"></div></div>
-          <div class="axis-note">Ấm dài, sạch cồn, lưu vệt gỗ sồi nướng cùng tinh dầu vỏ cam đắng thanh và khói khô rất bền.</div>
-        </div>
-
-        <div class="axis-item">
-          <div class="axis-row"><strong>4. Thủ công và chiều sâu văn hóa (Craft &amp; Storytelling)</strong><span class="num">9.8 / 10</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 98%;"></div></div>
-          <div class="axis-note">Men cát ngà mờ, họa tiết ofrenda vẽ tay của Erika Rivera và hộp relicario vàng 24K gắn đá obsidian đạt độ hoàn thiện xuất sắc.</div>
-        </div>
-
-        <div class="axis-item">
-          <div class="axis-row"><strong>5. Tỷ suất giá trên chất lỏng (Drinker Value Ratio)</strong><span class="num">8.2 / 10</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
-          <div class="axis-note">Mức 96 triệu đồng phản ánh nặng giá trị nghệ thuật thủ công và vị thế chương kết khóa bộ hơn là thuần số năm ủ thùng.</div>
+          <div class="dossier-ledger" id="dossierLedger"></div>
         </div>
       </section>
 
+      <span class="section-kicker">01 · Nền tảng chưng cất &amp; phối thùng</span>
       <h2 id="cong-thuc-tao-vi">Giải mã công thức tạo vị phía sau lớp rượu của Recuerdos 2025</h2>
 
       <p>Với người am hiểu Agave, chỉ cần đọc kỹ thông số chưng cất là đã có thể hình dung gần như trọn vẹn dáng vóc của ly rượu trước khi mở nắp. Giống như các dòng rượu khác thuộc <a href="https://ruouhiem.com/brands/clase-azul" target="_blank" rel="noopener">bộ sưu tập Clase Azul</a>, Recuerdos 2025 ra đời tại nhà chưng cất mang mã định danh <strong>NOM 1595 (Casa Tradición)</strong> trên vùng cao nguyên <strong>Los Altos de Jalisco</strong>. Thổ nhưỡng đất đỏ giàu khoáng sắt ở độ cao xấp xỉ 2.000 mét nuôi dưỡng những củ thùa xanh <strong>100% Blue Weber Agave</strong> có hàm lượng đường tự nhiên cao, thiên về sắc hương hoa trái chín và mật ngọt thanh thay vì vị tiêu cay gắt của vùng thung lũng El Valle.</p>
@@ -1087,6 +1567,7 @@
 
       <p>Lớp nền kỹ thuật thứ hai đáng phân tích là cấu trúc phối trộn độ tuổi. Recuerdos không ủ đơn tuổi cố định, mà được phối từ nhiều mẻ <strong>Tequila Añejo ủ trong khoảng 12 đến 38 tháng</strong> hoàn toàn trong <strong>thùng whiskey Mỹ nạp lần đầu (first-use American whiskey casks)</strong>. Dải tuổi kéo rộng gần ba năm này mang lại hai lợi thế song hành: những mẻ trẻ quanh 12–18 tháng bảo toàn độ sống động của thùa nướng chín và vỏ cam tươi, trong khi các mẻ già lên tới 38 tháng (chạm sát ngưỡng Extra Añejo) bù đắp độ sánh dầu, sắc hổ phách sậm và tầng hương cacao–bơ cứng dày dặn. Việc đóng chai ở mức <strong>40% ABV (80 Proof)</strong> khẳng định rõ triết lý của nhà làm rượu: ưu tiên độ êm mượt tức thì và sự hòa điệu mềm mại trên vòm miệng thay vì cú va đập mạnh mẽ của cồn cao.</p>
 
+      <span class="section-kicker">02 · Thủ công chế tác &amp; cảm nhận thị giác</span>
       <h2 id="nghi-thuc-thi-giac">Cảm giác cầm bình và nghi thức thị giác trước ngụm đầu tiên</h2>
 
       <p>Người mê rượu quý hiếm thường bắt đầu hành trình thưởng thức ngay từ giây phút nâng bình ra khỏi hộp gỗ tối màu. Khác hẳn lớp men bóng rực rỡ của nhiều phiên bản giới hạn tiền nhiệm, bình gốm dung tích 1 lít của Recuerdos 2025 phủ tông <strong>men cát ngà mờ</strong> cho cảm giác ấm tay, đầm nặng và tĩnh tại. Mặt sau thân bình là bức họa đa tầng do nữ nghệ sĩ Mexico <strong>Erika Rivera</strong> thực hiện bằng gam nâu đất, trắng ngà và ánh vàng dịu, khắc họa trọn vẹn bàn thờ ký ức (ofrenda) với những ngọn nến trắng đang cháy, khung ảnh chân dung, đôi ly rượu, hoa cúc vạn thọ cùng cánh bướm vua dẫn lối.</p>
@@ -1106,40 +1587,77 @@
 
       <p>Khi rót khoảng 30 ml rượu ra ly thủy tinh trong suốt dưới ánh đèn vàng ấm, sắc <strong>hổ phách đậm ánh đồng</strong> từ các mẻ ủ 38 tháng hiện lên rất bắt mắt. Lắc nhẹ cổ tay để rượu tráng quanh thành ly, những vệt chân rượu (legs) bám thành dày và chảy xuống rất chậm — tín hiệu trực quan quen thuộc cho thấy mật độ dầu sánh và độ mượt của chất lỏng sắp chạm vòm miệng.</p>
 
+      <span class="section-kicker">03 · Thẩm định cảm quan 3 tầng</span>
       <h2 id="huong-vi-ba-tang">Đánh giá hương vị ba tầng từ lúc mới rót đến khi rượu thở</h2>
 
       <p>Nếu vội vàng đưa ly lên miệng ngay sau khi rót, quý khách sẽ chỉ cảm nhận được bề nổi ngọt ấm giống nhiều chai Añejo cao cấp khác. Recuerdos 2025 là kiểu rượu cần kiên nhẫn để từng lớp cấu trúc tự tách bạch trong không khí.</p>
 
-      <!-- Flavor Intensity Profile -->
-      <div class="sensory-box">
-        <div class="sensory-title">Biểu đồ cường độ tầng hương vị thực tế (Thang 10)</div>
-        <div class="sensory-grid">
-          <div class="flavor-row">
-            <div class="top"><strong>Thùa nướng chín (Cooked Agave)</strong><span>8.5 / 10</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+      <!-- ============================================================
+           REDESIGN 2 — INTERACTIVE SVG TASTING COMPASS & OVERLAY STUDIO
+           ============================================================ -->
+      <section class="tasting-studio" aria-label="Bản đồ cảm quan tương tác 6 trục">
+        <div class="studio-header">
+          <div class="studio-heading">
+            <div class="eyebrow">La bàn cảm quan TRSH · Tương tác trực tiếp</div>
+            <div class="st-title">Bản đồ hương vị 6 trục và so sánh chồng lớp</div>
           </div>
-          <div class="flavor-row">
-            <div class="top"><strong>Vỏ cam kẹo và mứt cam Seville</strong><span>9.0 / 10</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
-          </div>
-          <div class="flavor-row">
-            <div class="top"><strong>Vani tươi và kẹo bơ cứng</strong><span>9.2 / 10</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
-          </div>
-          <div class="flavor-row">
-            <div class="top"><strong>Khói gỗ trầm từ lò hố đá</strong><span>6.5 / 10</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
-          </div>
-          <div class="flavor-row">
-            <div class="top"><strong>Cacao, đinh hương và nhục đậu khấu</strong><span>8.2 / 10</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
-          </div>
-          <div class="flavor-row">
-            <div class="top"><strong>Độ êm mượt, không gắt cồn</strong><span>9.5 / 10</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 95%;"></div></div>
+          <div class="overlay-controls" aria-label="Chồng lớp so sánh hương vị">
+            <button type="button" class="overlay-btn is-active" data-compare="none">
+              <span class="swatch" style="background:#E8C076;"></span>Chỉ Recuerdos 2025
+            </button>
+            <button type="button" class="overlay-btn" data-compare="ultra">
+              <span class="swatch" style="background:#E05D67;"></span>+ Chồng Clase Azul Ultra
+            </button>
+            <button type="button" class="overlay-btn" data-compare="musica">
+              <span class="swatch" style="background:#A99BE8;"></span>+ Chồng Música 2024
+            </button>
           </div>
         </div>
-      </div>
+
+        <div class="studio-main">
+          <div class="radar-stage">
+            <svg id="tastingRadarSvg" viewBox="0 0 380 340" role="img" aria-label="Biểu đồ radar 6 trục hương vị Clase Azul Recuerdos 2025"></svg>
+            <div class="radar-hint">Chạm vào từng đỉnh hương trên la bàn hoặc chọn nút bên cạnh để xem cơ chế tạo vị.</div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-chips" id="axisChips"></div>
+            <div class="insp-head">
+              <div class="insp-name" id="inspName">Khói gỗ trầm lò hố đá</div>
+              <div class="insp-score"><span id="inspScore" style="font-family:var(--font-serif);font-size:26px;color:#E8C076;">6.5</span> <span>/ 10</span></div>
+            </div>
+            <div class="insp-compare-line" id="inspCompare"></div>
+            <div class="insp-block"><span class="tag">Nguồn gốc kỹ thuật</span><span id="inspOrigin"></span></div>
+            <div class="insp-block"><span class="tag">Cảm nhận trong ly</span><span id="inspGlass"></span></div>
+          </div>
+        </div>
+
+        <div class="timeline-strip">
+          <div class="timeline-label">Diễn biến mùi vị trong ly theo trục thời gian</div>
+          <div class="timeline-steps">
+            <div class="t-step">
+              <div class="t-time">0 – 3 phút · Vừa rót</div>
+              <div class="t-head">Ngọt ấm mở màn</div>
+              <p>Thùa nướng chín, caramel cháy nhẹ và vỏ cam vàng tẩm đường chiếm ưu thế.</p>
+            </div>
+            <div class="t-step">
+              <div class="t-time">10 – 15 phút · Rượu thở</div>
+              <div class="t-head">Khói lò hố tách lớp</div>
+              <p>Hơi cồn dịu xuống, khói gỗ mảnh, đinh hương, quế thanh và vani tươi lộ rõ.</p>
+            </div>
+            <div class="t-step">
+              <div class="t-time">Giữa vòm miệng</div>
+              <div class="t-head">Ngọt – Đắng cân nhịp</div>
+              <p>Vani bơ cứng và mứt cam được kìm bằng cacao đắng nhẹ, nhục đậu khấu và khoáng mộc.</p>
+            </div>
+            <div class="t-step">
+              <div class="t-time">Hậu vị kéo dài</div>
+              <div class="t-head">Sạch vị, ấm sâu</div>
+              <p>Gỗ sồi nướng ngọt thanh, tinh dầu vỏ cam khô và vệt khói mảnh lưu lại nhiều phút.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <h3>Khứu giác biến chuyển sau 15 phút để rượu thở</h3>
 
@@ -1155,6 +1673,7 @@
 
       <p>Hậu vị của Recuerdos 2025 kéo dài vượt mong đợi ở mức cồn 40% ABV. Rượu trôi xuống cuống họng ấm dịu, sạch sẽ, không để lại vị gắt đắng của gỗ non hay vị ngọt dính răng. Sau hai đến ba phút đặt ly xuống, dư âm còn lưu lại bền bỉ nhất là <strong>gỗ sồi nướng ngọt thanh, tinh dầu vỏ cam khô và một vệt khói gỗ mảnh</strong> cực kỳ dễ chịu.</p>
 
+      <span class="section-kicker">04 · Nghi thức rót ly &amp; ghép cặp</span>
       <h2 id="thuong-thuc-ghep-cap">Cách thưởng thức và ghép cặp để cảm nhận trọn vẹn lớp khói lò hố</h2>
 
       <p>Một sai lầm rất đáng tiếc khi mở những chai Tequila ủ thùng đắt giá là phục vụ theo thói quen bar tiệc: thả viên đá cầu lớn hoặc dùng ly miệng rộng. Với Recuerdos 2025, lớp khói từ lò hố đá và hương vỏ cam vốn rất mảnh ở mức 40% ABV; nhiệt lạnh từ đá sẽ lập tức làm đông lớp dầu sánh và khóa chặt tầng hương đắt giá nhất này.</p>
@@ -1162,7 +1681,7 @@
       <div class="ritual-grid">
         <div class="ritual-card">
           <div class="rk">Dáng ly khuyến nghị</div>
-          <div class="rv">Riedel Tequila Flute / Copita / Glencairn</div>
+          <div class="rv">Riedel Tequila Flute · Copita · Glencairn</div>
           <p>Bầu ly đủ rộng để xoay nhẹ tiếp xúc oxy, miệng ly thu hẹp giúp gom trọn làn khói gỗ mảnh và tinh dầu vỏ cam thẳng lên khứu giác.</p>
         </div>
         <div class="ritual-card">
@@ -1177,11 +1696,12 @@
         </div>
         <div class="ritual-card">
           <div class="rk">Ghép cặp xì gà</div>
-          <div class="rv">Xì gà Medium-bodied (Gỗ tuyết tùng &amp; Kem)</div>
+          <div class="rv">Xì gà Medium-bodied · Gỗ tuyết tùng &amp; Kem</div>
           <p>Nhóm Cohiba Siglo II, Montecristo Edmundo hoặc Davidoff Signature giúp nâng tầng khói lò hố và bơ cứng mà không lấn át nồng độ 40% ABV.</p>
         </div>
       </div>
 
+      <span class="section-kicker">05 · Đối chiếu cùng ngũ khúc &amp; dòng Ultra</span>
       <h2 id="so-sanh-ngu-khuc">Đặt hương vị Recuerdos 2025 cạnh bốn chương trước và Clase Azul Ultra</h2>
 
       <p>Để đánh giá chính xác vị thế của Recuerdos 2025 trong tủ rượu của một người sưu tầm, cách trực quan nhất là đặt cá tính hương vị, kỹ thuật ủ thùng và mặt bằng giá thực tế của phiên bản này cạnh bốn chương tiền nhiệm thuộc ngũ khúc Nuestros Recuerdos và dòng Extra Añejo biểu tượng <a href="https://ruouhiem.com/product/clase-azul-ultra" target="_blank" rel="noopener">Clase Azul Ultra</a>.</p>
@@ -1252,12 +1772,14 @@
 
       <p>Nhìn vào bảng đối chiếu trên, người chơi rượu sẽ lập tức nhận ra một thực tế rất thú vị: trong khi bốn chương 2022–2024 mượn cá tính từ các loại thùng châu Âu và Caribbean (Rhum, Armagnac, Scotch), <strong>Recuerdos 2025 lại quay về cội nguồn Mexico</strong> bằng kỹ nghệ nướng lò hố đá kết hợp dải tuổi rộng 12–38 tháng. Đồng thời, phép so sánh với <strong>Clase Azul Ultra (73 triệu VNĐ)</strong> cũng trả lời thẳng thắn bài toán ngân sách: nếu quý khách thuần túy muốn chiều sâu của chất rượu ủ 5 năm đậm gỗ Sherry để khui uống thường xuyên, Ultra mang lại tỷ suất chất lỏng trên giá tiền vượt trội hơn hẳn. Recuerdos đắt hơn 23 triệu không phải vì ủ lâu hơn Ultra, mà nhờ sắc thái khói lò hố độc bản, độ hoàn thiện của hộp mề đay relicario 24K và vị thế mảnh ghép khóa sổ trọn bộ 5 năm.</p>
 
+      <span class="section-kicker">06 · Phản biện thẳng thắn</span>
       <h2 id="diem-sang-va-dieu-tiec">Những điểm khiến người sành rượu hài lòng và ba điều còn tiếc</h2>
 
       <p>Một đánh giá có trách nhiệm cần đặt song song những ưu điểm chinh phục giác quan và các giới hạn thực tế mà người mua phải cân nhắc trước khi xuống tiền.</p>
 
       <div class="pros-cons-grid">
         <div class="pc-card pros">
+          <div class="pc-kicker">Điểm cộng thực chứng</div>
           <div class="pc-title">Ba điểm sáng thực sự thuyết phục</div>
           <ul>
             <li><strong>Xử lý khói lò hố cực kỳ tiết chế:</strong> Lớp khói đủ rõ để tạo bản sắc riêng và kìm vị ngọt, nhưng không làm mất đi sự thanh lịch vốn có của Tequila cao nguyên Jalisco.</li>
@@ -1267,6 +1789,7 @@
         </div>
 
         <div class="pc-card cons">
+          <div class="pc-kicker">Giới hạn cần cân nhắc</div>
           <div class="pc-title">Ba điều thẳng thắn còn tiếc</div>
           <ul>
             <li><strong>Nồng độ 40% ABV hơi hiền với người chơi kỳ cựu:</strong> Nếu Viridiana Tinoco đóng chai ở mức 43–45% ABV, độ dày giữa vòm miệng và sức bật của lớp khói lò hố chắc chắn sẽ còn ấn tượng hơn nữa.</li>
@@ -1276,6 +1799,7 @@
         </div>
       </div>
 
+      <span class="section-kicker">07 · Quản trị hầm rượu &amp; giữ hương</span>
       <h2 id="khui-uong-hay-cat-ham">Khui ra thưởng thức hay cất hầm và lưu ý giữ hương sau khi mở nắp</h2>
 
       <p>Đây là câu hỏi khiến hầu hết chủ nhân của Recuerdos 2025 đắn đo nhất sau khi mang bình rượu về nhà. Cả hai lựa chọn đều có cái lý riêng, miễn là quý khách nắm vững nguyên tắc vật lý của rượu mạnh trong khí hậu nhiệt đới Việt Nam.</p>
@@ -1290,6 +1814,7 @@
         <li><strong>Nếu quyết định cất hầm sưu tầm:</strong> Rượu mạnh đóng chai <strong>không tiếp tục tăng tuổi trong bình gốm</strong>. Quý khách bắt buộc bảo quản <strong>dựng đứng tuyệt đối</strong> (không đặt nằm ngang như rượu vang vì cồn 40% sẽ làm hỏng nút bần), duy trì nhiệt độ ổn định 15–20°C và độ ẩm 55–65% RH để tránh ẩm mốc làm ố nền men cát ngà hay vỏ hộp giấy mỹ thuật. Trước khi nhận chai, cần kiểm tra kỹ niêm phong cổ nắp, mã số đánh tay (# / 10.000), độ chắc khớp bản lề hộp relicario vàng 24K và tuyệt đối không khắc laser trực tiếp lên thân bình gốm nhằm bảo toàn nguyên vẹn giá trị sưu tầm về sau.</li>
       </ul>
 
+      <span class="section-kicker">08 · Lời kết thẩm định</span>
       <h2 id="danh-cho-ai">Recuerdos 2025 sinh ra cho kiểu người chơi rượu nào</h2>
 
       <p>Sau tất cả các lớp phân tích từ thùng ủ đến trải nghiệm trên đầu lưỡi, ranh giới chọn lựa trở nên rất rõ ràng. <strong>Clase Azul Día de Muertos 2025 Recuerdos 1L</strong> xứng đáng có mặt trong bộ sưu tập nếu quý khách thuộc một trong hai nhóm: nhà sưu tầm đã sở hữu các phiên bản 2021–2024 cần mảnh ghép khóa sổ trọn bộ Nuestros Recuerdos, hoặc người yêu dòng Tequila mượt mà muốn trải nghiệm sắc thái khói lò hố độc bản bên trong một bình gốm giàu chiều sâu nghệ thuật để làm điểm nhấn phòng rượu hay quà tặng ngoại giao đặc biệt.</p>
@@ -1299,7 +1824,7 @@
 
     <!-- Dark Vault CTA -->
     <section class="vault-cta">
-      <h3>Trải nghiệm và thẩm định thực tế tại hầm rượu TRSH</h3>
+      <div class="cta-heading">Trải nghiệm và thẩm định thực tế tại hầm rượu TRSH</div>
       <p>Với các phiên bản giới hạn mang chi tiết cơ học tinh xảo như hộp mề đay relicario vàng 24K trên thân gốm ngà đục, không hình ảnh quảng bá nào thay thế được việc quan sát trực tiếp tình trạng niêm phong nắp, khớp bản lề và sắc men thực tế. Quý khách có thể ghé Showroom <strong>The Rare Spirits House</strong> tại <strong>S1.01, Vinhomes Central Park, TP. Hồ Chí Minh</strong> hoặc liên hệ trực tiếp để nhận video quay 360 độ từng góc bình tại hầm rượu bảo quản 24/7.</p>
       <div class="cta-btns">
         <a href="tel:0923232223" class="cta-hotline">Hotline 092323 2223</a>
@@ -1319,7 +1844,6 @@
       </div>
     </section>
 
-    <!-- Legal 18+ Compliance -->
     <div class="legal-box">
       Thưởng thức có trách nhiệm — Đã uống rượu bia, không lái xe. Nội dung chỉ dành cho người từ đủ 18 tuổi trở lên theo quy định Nghị định 105/2017/NĐ-CP và Nghị định 24/2020/NĐ-CP.
     </div>
@@ -1493,6 +2017,278 @@
 
   <script>
     (function () {
+      /* 1. Interactive 3-Lens Sommelier Evaluation Dossier */
+      var LENS_DATA = {
+        overall: {
+          total: 91,
+          grade: 'HẠNG A+ · CÂN BẰNG SÂU',
+          summary: 'Tổng điểm phản ánh cân đối giữa cảm quan chất rượu Añejo nướng lò hố và giá trị thủ công của chương khép lại ngũ khúc 2021–2025.',
+          rows: [
+            { idx: '01', name: 'Khứu giác (Nose)', score: 9.2, note: 'Thùa nướng và vỏ cam kẹo mở mượt; khói lò hố tách lớp thanh lịch sau 10–15 phút thở.' },
+            { idx: '02', name: 'Vị giác và độ sánh (Palate & Texture)', score: 9.0, note: 'Cấu trúc dày mượt như nhung, cacao và nhục đậu khấu tiết chế tốt vị ngọt bơ cứng.' },
+            { idx: '03', name: 'Hậu vị và độ cân bằng (Finish & Balance)', score: 9.1, note: 'Ấm dài, sạch cồn, lưu gỗ sồi nướng cùng tinh dầu vỏ cam đắng thanh và khói khô.' },
+            { idx: '04', name: 'Thủ công và chiều sâu văn hóa (Craft)', score: 9.8, note: 'Men cát ngà mờ, họa tiết ofrenda Erika Rivera và hộp relicario vàng 24K gắn đá obsidian.' },
+            { idx: '05', name: 'Tỷ suất giá trên chất lỏng (Value Ratio)', score: 8.2, note: 'Mốc 96 triệu phản ánh nặng giá trị nghệ thuật thủ công và vị thế khóa bộ hơn tuổi thùng.' }
+          ]
+        },
+        drinker: {
+          total: 89,
+          grade: 'HẠNG A · THƯỞNG THỨC MƯỢT SÂU',
+          summary: 'Xét thuần túy trải nghiệm trong ly cho người khui uống: vị cân bằng rất tinh tế, nhưng mức 40% ABV và giá 96 triệu kém lợi thế hơn Ultra (73 triệu).',
+          rows: [
+            { idx: '01', name: 'Độ mở hương và chiều sâu khói lò hố', score: 9.3, note: 'Kỹ thuật nướng một phần thùa trong lò hố đá tạo nét khác biệt rõ rệt sau 15 phút thở.' },
+            { idx: '02', name: 'Cấu trúc giữa vòm miệng ở 40% ABV', score: 8.8, note: 'Tròn mượt không gắt cồn, nhưng người quen High-Proof sẽ muốn thêm lực đẩy 43–45% ABV.' },
+            { idx: '03', name: 'Cân bằng giữa vị ngọt và gỗ sồi', score: 9.1, note: 'Lớp cacao, gia vị ấm và khói mộc kìm tốt vị ngọt béo đặc trưng nhà NOM 1595.' },
+            { idx: '04', name: 'Độ bền hậu vị và khả năng ghép xì gà', score: 9.2, note: 'Ăn rơ xuất sắc với sô-cô-la đen 70% vỏ cam và xì gà Medium-bodied buổi tối muộn.' },
+            { idx: '05', name: 'Hiệu quả ngân sách nếu mua để khui uống', score: 8.0, note: 'Cùng ngân sách thấp hơn (73 triệu), Clase Azul Ultra cho độ sâu ủ 5 năm Extra Añejo.' }
+          ]
+        },
+        collector: {
+          total: 95,
+          grade: 'HẠNG S · MẢNH GHÉP KHÓA SỔ',
+          summary: 'Xét dưới lăng kính tủ rượu sưu tầm: vai trò chương cuối chốt bộ ngũ niên 2021–2025 cùng độ hoàn thiện thủ công relicario 24K đạt điểm gần tuyệt đối.',
+          rows: [
+            { idx: '01', name: 'Độ tinh xảo của bình gốm và hộp relicario', score: 9.8, note: 'Hơn 50 công đoạn chế tác mề đay mạ vàng 24K có bản lề mở lộ đá obsidian mài bóng.' },
+            { idx: '02', name: 'Giá trị biểu tượng và lực cầu khóa bộ', score: 9.7, note: 'Mảnh ghép thứ 5 bắt buộc để hoàn tất trọn bộ Nuestros Recuerdos 2021–2025 (~486 triệu).' },
+            { idx: '03', name: 'Dấu ấn nghệ sĩ và bản sắc văn hóa', score: 9.6, note: 'Bức họa ofrenda của Erika Rivera kết hợp xưởng Milagros de Latón giàu câu chuyện trưng bày.' },
+            { idx: '04', name: 'Mức độ khan hiếm sản lượng (10.000 chai)', score: 8.6, note: 'Giới hạn đánh số toàn cầu, nhưng sản lượng rộng hơn Aromas 2023 (3.500 chai).' },
+            { idx: '05', name: 'Độ nhận diện phòng rượu và quà ngoại giao', score: 9.6, note: 'Tông cát ngà trầm tĩnh sang trọng, cực kỳ nổi bật trong không gian nội thất gỗ và đá tối.' }
+          ]
+        }
+      };
+
+      var ledgerEl = document.getElementById('dossierLedger');
+      var scoreEl = document.getElementById('dossierScore');
+      var gradeEl = document.getElementById('dossierGrade');
+      var summaryEl = document.getElementById('dossierSummary');
+      var dialArc = document.getElementById('dialArc');
+      var CIRC = 2 * Math.PI * 62;
+
+      function renderPips(val) {
+        var filled = Math.round(val);
+        var html = '<div class="pips" aria-hidden="true">';
+        for (var i = 1; i <= 10; i++) {
+          var cls = 'pip';
+          if (i <= filled) {
+            cls += val >= 9.5 ? ' on peak' : ' on';
+          }
+          html += '<span class="' + cls + '"></span>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function renderLens(key) {
+        var data = LENS_DATA[key] || LENS_DATA.overall;
+        scoreEl.textContent = String(data.total);
+        gradeEl.textContent = data.grade;
+        summaryEl.textContent = data.summary;
+        if (dialArc) {
+          var offset = CIRC * (1 - data.total / 100);
+          dialArc.style.strokeDashoffset = offset.toFixed(2);
+        }
+        var out = '';
+        for (var i = 0; i < data.rows.length; i++) {
+          var r = data.rows[i];
+          out += '<div class="ledger-row">'
+            + '<div class="ledger-idx">' + r.idx + '</div>'
+            + '<div class="ledger-info"><div class="l-name">' + r.name + '</div><div class="l-note">' + r.note + '</div></div>'
+            + '<div class="ledger-metric">'
+            + '<div class="ledger-score">' + r.score.toFixed(1) + ' <span>/ 10</span></div>'
+            + renderPips(r.score)
+            + '</div></div>';
+        }
+        ledgerEl.innerHTML = out;
+      }
+
+      var lensBtns = document.querySelectorAll('.lens-btn');
+      for (var lb = 0; lb < lensBtns.length; lb++) {
+        lensBtns[lb].addEventListener('click', function () {
+          for (var j = 0; j < lensBtns.length; j++) {
+            lensBtns[j].classList.remove('is-active');
+            lensBtns[j].setAttribute('aria-selected', 'false');
+          }
+          this.classList.add('is-active');
+          this.setAttribute('aria-selected', 'true');
+          renderLens(this.getAttribute('data-lens'));
+        });
+      }
+      renderLens('overall');
+
+      /* 2. Interactive 6-Axis SVG Tasting Compass + Sibling Overlay */
+      var AXES = [
+        {
+          short: 'Thùa nướng',
+          full: 'Thùa nướng chín (Cooked Agave)',
+          recuerdos: 8.5, ultra: 5.5, musica: 7.4,
+          origin: 'Củ 100% Blue Weber Agave cao nguyên Los Altos kết hợp mẻ Añejo trẻ 12–18 tháng giữ trọn cốt ngọt thực vật.',
+          glass: 'Bật lên rõ ngay 3 phút đầu sau khi rót, giữ mạch làm nền để gỗ sồi 38 tháng không lấn át bản sắc Tequila.'
+        },
+        {
+          short: 'Mứt cam',
+          full: 'Vỏ cam kẹo và mứt cam Seville',
+          recuerdos: 9.0, ultra: 7.8, musica: 7.2,
+          origin: 'Este trái cây đặc trưng của thổ nhưỡng đất đỏ giàu sắt Jalisco cộng hưởng cùng gỗ sồi Mỹ nướng vừa.',
+          glass: 'Hiện diện xuyên suốt từ hương đầu đến hậu vị, chuyển từ vỏ cam vàng tươi sang mứt cam đắng thanh rất sạch.'
+        },
+        {
+          short: 'Vani & Bơ',
+          full: 'Vani tươi và kẹo bơ cứng',
+          recuerdos: 9.2, ultra: 9.5, musica: 8.6,
+          origin: 'Chiết xuất vanillin và lactone đậm đà từ thùng whiskey Mỹ nạp lần đầu (first-use American whiskey casks).',
+          glass: 'Tạo lớp nền béo mượt bao phủ đầu lưỡi ngay ngụm chạm môi đầu tiên, mang đậm phong cách sang trọng của NOM 1595.'
+        },
+        {
+          short: 'Khói lò hố',
+          full: 'Khói gỗ trầm từ lò hố đá',
+          recuerdos: 6.5, ultra: 1.5, musica: 7.5,
+          origin: 'Quyết định tách riêng một phần thùa đem nướng lò hố đá thủ công (pit oven) của Master Distiller Viridiana Tinoco.',
+          glass: 'Rất mảnh ở 3 phút đầu nhưng tách lớp rõ sau 10–15 phút thở — khói gỗ trầm dịu, không hăng tro than bùn như Scotch.'
+        },
+        {
+          short: 'Cacao & Gia vị',
+          full: 'Cacao, đinh hương và nhục đậu khấu',
+          recuerdos: 8.2, ultra: 9.6, musica: 8.1,
+          origin: 'Sinh ra từ các mẻ rượu ủ sâu tới 38 tháng trong gỗ sồi nạp lần đầu, tạo độ se tannin và chiều sâu ấm áp.',
+          glass: 'Xuất hiện đúng lúc ở giữa vòm miệng để ghìm vị ngọt đường nâu, giúp ly rượu cân bằng và hợp ghép xì gà.'
+        },
+        {
+          short: 'Độ êm mượt',
+          full: 'Độ êm mượt, không gắt cồn',
+          recuerdos: 9.5, ultra: 9.4, musica: 9.1,
+          origin: 'Đóng chai ở 40% ABV kết hợp kỹ thuật phối nhiều mốc tuổi 12–38 tháng làm tròn hoàn toàn góc cạnh cồn.',
+          glass: 'Cực kỳ dễ uống ở nhiệt độ phòng 18–20°C không cần đá; điểm đánh đổi duy nhất là lực đẩy nhẹ với người chuộng High-Proof.'
+        }
+      ];
+
+      var activeAxis = 3; // Default focus on signature Pit-Oven Smoke!
+      var activeCompare = 'none';
+      var radarSvg = document.getElementById('tastingRadarSvg');
+      var chipsEl = document.getElementById('axisChips');
+      var inspName = document.getElementById('inspName');
+      var inspScore = document.getElementById('inspScore');
+      var inspCompare = document.getElementById('inspCompare');
+      var inspOrigin = document.getElementById('inspOrigin');
+      var inspGlass = document.getElementById('inspGlass');
+
+      var CX = 190, CY = 170, R = 112;
+
+      function polar(idx, val) {
+        var angle = (-Math.PI / 2) + (idx * 2 * Math.PI / 6);
+        var dist = (val / 10) * R;
+        return { x: CX + dist * Math.cos(angle), y: CY + dist * Math.sin(angle) };
+      }
+
+      function polyPoints(key) {
+        var pts = [];
+        for (var i = 0; i < 6; i++) {
+          var p = polar(i, AXES[i][key]);
+          pts.push(p.x.toFixed(1) + ',' + p.y.toFixed(1));
+        }
+        return pts.join(' ');
+      }
+
+      function renderInspector() {
+        var ax = AXES[activeAxis];
+        inspName.textContent = ax.full;
+        inspScore.textContent = ax.recuerdos.toFixed(1);
+        inspOrigin.textContent = ax.origin;
+        inspGlass.textContent = ax.glass;
+
+        var cmpHtml = '<span>Recuerdos 2025: <strong>' + ax.recuerdos.toFixed(1) + '</strong></span>'
+          + '<span>Clase Azul Ultra: <strong style="color:#E05D67;">' + ax.ultra.toFixed(1) + '</strong></span>'
+          + '<span>Música 2024: <strong style="color:#A99BE8;">' + ax.musica.toFixed(1) + '</strong></span>';
+        inspCompare.innerHTML = cmpHtml;
+
+        var cbtns = chipsEl.querySelectorAll('.axis-chip');
+        for (var i = 0; i < cbtns.length; i++) {
+          cbtns[i].classList.toggle('is-active', i === activeAxis);
+        }
+      }
+
+      function renderRadar() {
+        var svg = '';
+        // Concentric hexagonal web rings (2, 4, 6, 8, 10)
+        var levels = [2, 4, 6, 8, 10];
+        for (var l = 0; l < levels.length; l++) {
+          var lv = levels[l];
+          var rpts = [];
+          for (var i = 0; i < 6; i++) {
+            var rp = polar(i, lv);
+            rpts.push(rp.x.toFixed(1) + ',' + rp.y.toFixed(1));
+          }
+          svg += '<polygon points="' + rpts.join(' ') + '" fill="none" stroke="rgba(232,192,118,' + (lv === 10 ? '0.32' : '0.14') + ')" stroke-width="1" />';
+        }
+        // Spokes
+        for (var s = 0; s < 6; s++) {
+          var ep = polar(s, 10);
+          svg += '<line x1="' + CX + '" y1="' + CY + '" x2="' + ep.x.toFixed(1) + '" y2="' + ep.y.toFixed(1) + '" stroke="rgba(232,192,118,' + (s === activeAxis ? '0.55' : '0.16') + ')" stroke-width="' + (s === activeAxis ? '1.4' : '1') + '" />';
+        }
+        // Optional Comparison Overlay Polygon
+        if (activeCompare === 'ultra') {
+          svg += '<polygon points="' + polyPoints('ultra') + '" fill="rgba(224,93,103,0.18)" stroke="#E05D67" stroke-width="2" stroke-dasharray="5 4" />';
+        } else if (activeCompare === 'musica') {
+          svg += '<polygon points="' + polyPoints('musica') + '" fill="rgba(169,155,232,0.18)" stroke="#A99BE8" stroke-width="2" stroke-dasharray="5 4" />';
+        }
+        // Primary Recuerdos Polygon
+        svg += '<polygon points="' + polyPoints('recuerdos') + '" fill="rgba(232,192,118,0.24)" stroke="#E8C076" stroke-width="2.4" />';
+
+        // Interactive Data Vertices & Labels
+        for (var k = 0; k < 6; k++) {
+          var pt = polar(k, AXES[k].recuerdos);
+          var lp = polar(k, 12.15);
+          var isAct = k === activeAxis;
+          var anchor = 'middle';
+          if (lp.x < CX - 20) anchor = 'end';
+          else if (lp.x > CX + 20) anchor = 'start';
+
+          svg += '<g data-axis-idx="' + k + '" style="cursor:pointer;">'
+            + '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isAct ? '11' : '7') + '" fill="rgba(232,192,118,' + (isAct ? '0.28' : '0.01') + ')" />'
+            + '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isAct ? '5.5' : '4') + '" fill="' + (isAct ? '#FFFFFF' : '#E8C076') + '" stroke="#120908" stroke-width="1.5" />'
+            + '<text x="' + lp.x.toFixed(1) + '" y="' + (lp.y + 4).toFixed(1) + '" text-anchor="' + anchor + '" fill="' + (isAct ? '#E8C076' : '#EDE4DA') + '" font-size="11.5" font-weight="' + (isAct ? '800' : '600') + '" font-family="Plus Jakarta Sans, sans-serif">' + AXES[k].short + '</text>'
+            + '</g>';
+        }
+        radarSvg.innerHTML = svg;
+
+        var groups = radarSvg.querySelectorAll('g[data-axis-idx]');
+        for (var g = 0; g < groups.length; g++) {
+          groups[g].addEventListener('click', function () {
+            activeAxis = parseInt(this.getAttribute('data-axis-idx'), 10);
+            renderRadar();
+            renderInspector();
+          });
+        }
+      }
+
+      // Build selector chips
+      var chipHtml = '';
+      for (var c = 0; c < AXES.length; c++) {
+        chipHtml += '<button type="button" class="axis-chip" data-chip-idx="' + c + '">' + AXES[c].short + '</button>';
+      }
+      chipsEl.innerHTML = chipHtml;
+      var chipNodes = chipsEl.querySelectorAll('.axis-chip');
+      for (var cn = 0; cn < chipNodes.length; cn++) {
+        chipNodes[cn].addEventListener('click', function () {
+          activeAxis = parseInt(this.getAttribute('data-chip-idx'), 10);
+          renderRadar();
+          renderInspector();
+        });
+      }
+
+      var ovBtns = document.querySelectorAll('.overlay-btn');
+      for (var ob = 0; ob < ovBtns.length; ob++) {
+        ovBtns[ob].addEventListener('click', function () {
+          for (var m = 0; m < ovBtns.length; m++) ovBtns[m].classList.remove('is-active');
+          this.classList.add('is-active');
+          activeCompare = this.getAttribute('data-compare');
+          renderRadar();
+        });
+      }
+
+      renderRadar();
+      renderInspector();
+
+      /* 3. Clean CMS HTML Copy Button */
       var btn = document.getElementById('copyCmsBtn');
       var toast = document.getElementById('copyToast');
       var tpl = document.getElementById('cmsHtmlSource');
@@ -1500,9 +2296,7 @@
       function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add('show');
-        window.setTimeout(function () {
-          toast.classList.remove('show');
-        }, 2600);
+        window.setTimeout(function () { toast.classList.remove('show'); }, 2600);
       }
 
       function fallbackCopy(text) {
